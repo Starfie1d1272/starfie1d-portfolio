@@ -21,7 +21,7 @@
 
 ## 本地开发
 
-使用 Node.js 24 LTS（与 CI 和部署构建保持一致）。
+使用 Node.js 26.14.0 LTS（与 CI 和部署构建保持一致）。
 
 ```bash
 npm install
