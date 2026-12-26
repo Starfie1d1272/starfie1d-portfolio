@@ -16,6 +16,7 @@ const projectsCollection = defineCollection({
     duration: z.string().optional(),
     outcomeSummary: z.string(),
     cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    ogImage: z.string().optional(),
 
     metricsGroups: z
       .array(
@@ -57,6 +58,7 @@ const projectsCollection = defineCollection({
             z.object({
               kind: z.enum(['image', 'file']),
               src: z.string(),
+              preview: z.string().optional(),
               label: z.string(),
               alt: z.string().optional(),
               caption: z.string().optional(),
@@ -71,6 +73,7 @@ const projectsCollection = defineCollection({
                 items: z.array(
                   z.object({
                     src: z.string(),
+                    preview: z.string().optional(),
                     label: z.string(),
                     alt: z.string().optional(),
                     caption: z.string().optional(),

@@ -4,6 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
+    { "source": "/media/nju-major/2024/poster-3.png", "destination": "https://github.com/Starfie1d1272/starfie1d-portfolio/blob/934b4ebe421052af46364f88fd8c4cdaea68c8d9/public/media/nju-major/2024/poster-3.png", "permanent": true },
     { "source": "/projects/rivalhub-broadcast", "destination": "/projects/mizar", "permanent": true },
     { "source": "/projects/rivalhub-broadcast/", "destination": "/projects/mizar", "permanent": true }
   ]
