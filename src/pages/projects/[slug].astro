@@ -34,6 +34,7 @@ const {
   status,
   stageLabel,
   links,
+  ogImage,
 } = project.data;
 
 const defaultStage = { completed: '已完成', ongoing: '持续迭代', archived: '已归档' }[
@@ -47,7 +48,7 @@ const linkItems = [
 ---
 
 <BaseLayout>
-  <SEO slot="head" title={title} description={outcomeSummary} type="article" />
+  <SEO slot="head" title={title} description={outcomeSummary} type="article" image={ogImage} />
   <StructuredData type="Project" data={{ title, outcomeSummary, techStack, year }} />
 
   <main class="case-study">
@@ -159,7 +160,11 @@ const linkItems = [
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <img src={item.src} alt={item.alt ?? item.label} loading="lazy" />
+                    <img
+                      src={item.preview ?? item.src}
+                      alt={item.alt ?? item.label}
+                      loading="lazy"
+                    />
                   </a>
                   <figcaption>
                     <strong>{item.label}</strong>
@@ -177,7 +182,7 @@ const linkItems = [
                 <h3>{gallery.title}</h3>
                 {gallery.description && <p>{gallery.description}</p>}
               </div>
-              <div class="gallery-controls" aria-hidden="true">
+              <div class="gallery-controls">
                 <button
                   type="button"
                   class="gallery-button"
@@ -206,7 +211,7 @@ const linkItems = [
                     rel="noopener noreferrer"
                   >
                     <img
-                      src={item.src}
+                      src={item.preview ?? item.src}
                       alt={item.alt ?? item.label}
                       loading="lazy"
                       decoding="async"
@@ -506,6 +511,10 @@ const linkItems = [
       color: var(--color-text);
       cursor: pointer;
     }
+    .gallery-button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
     .gallery-button:hover {
       background: var(--color-bg-secondary);
     }
@@ -801,6 +810,10 @@ const linkItems = [
       color: var(--color-text);
       cursor: pointer;
     }
+    .case-study-content :global(.gallery-button:focus-visible) {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
     .case-study-content :global(.gallery-button:hover) {
       background: var(--color-bg-secondary);
     }
@@ -913,9 +926,6 @@ const linkItems = [
       .evidence-media-grid--single {
         grid-template-columns: 1fr;
       }
-      .gallery-controls {
-        display: none;
-      }
       .gallery-item {
         flex-basis: 86vw;
       }
@@ -927,9 +937,6 @@ const linkItems = [
       }
       .case-study-content :global(.story-metrics) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .case-study-content :global(.gallery-controls) {
-        display: none;
       }
       .case-study-content :global(.gallery-item) {
         flex-basis: 86vw;
